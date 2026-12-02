@@ -3502,7 +3502,7 @@ No, because:
 Fluctuation theorems show that the Landauer bound is not just average but enforced by the detailed structure of fluctuations. Any attempt to circumvent it must pay the information cost somewhere.`,
   },
   {
-    slug: "boltzmann-machine-learning",
+    slug: "boltzmann-machine-thermodynamic-training",
     title: "Learning in Boltzmann Machines",
     difficulty: "hard",
     type: "derivation",

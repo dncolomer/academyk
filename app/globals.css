@@ -580,3 +580,113 @@ body::after {
     transform: none;
   }
 }
+
+/* Theory content styling */
+.ak-theory-content {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.ak-theory-content p {
+  margin-bottom: 1.25rem;
+}
+
+.ak-theory-content p:last-child {
+  margin-bottom: 0;
+}
+
+.ak-theory-content strong {
+  font-weight: 600;
+  color: var(--ak-ink);
+}
+
+.ak-theory-content em {
+  font-style: italic;
+}
+
+.ak-theory-h2 {
+  font-family: var(--ak-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ak-ink);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.ak-theory-content .ak-theory-list {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.ak-theory-content .ak-theory-list li {
+  margin-bottom: 0.5rem;
+}
+
+.ak-theory-content ul.ak-theory-list {
+  list-style-type: disc;
+}
+
+.ak-theory-content ol.ak-theory-list {
+  list-style-type: decimal;
+}
+
+.ak-theory-content .ak-theory-math-block {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+
+.ak-theory-content .ak-theory-math-block .katex-display {
+  margin: 0;
+}
+
+.ak-theory-content .ak-theory-code-block {
+  display: block;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ak-line);
+  overflow-x: auto;
+  font-family: var(--ak-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.ak-theory-content .ak-theory-code-block code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.ak-theory-content .ak-theory-inline-code {
+  padding: 0.15rem 0.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ak-line);
+  font-family: var(--ak-mono);
+  font-size: 0.85em;
+}
+
+.ak-theory-table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.ak-theory-table th,
+.ak-theory-table td {
+  border: 1px solid var(--ak-line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.ak-theory-table th {
+  background: rgba(255, 255, 255, 0.03);
+  font-weight: 600;
+  color: var(--ak-ink);
+}
+
+.ak-theory-table td {
+  color: var(--ak-muted);
+}
