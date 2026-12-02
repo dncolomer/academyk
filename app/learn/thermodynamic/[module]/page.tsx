@@ -29,18 +29,24 @@ export async function generateMetadata({ params }: ModulePageProps): Promise<Met
   const mod = getThermodynamicModule(moduleSlug);
 
   if (!mod) {
-    return pageMetadata({
-      title: "Module",
-      description: "Thermodynamic computing module.",
-      canonical: "/learn/thermodynamic",
-    });
+    return {
+      ...pageMetadata({
+        title: "Module",
+        description: "Thermodynamic computing module.",
+        canonical: "/learn/thermodynamic",
+      }),
+      robots: { index: false, follow: false },
+    };
   }
 
-  return pageMetadata({
-    title: mod.title,
-    description: `${mod.objectives[0]} Learn the theory with worked examples and practice problems.`,
-    canonical: `/learn/thermodynamic/${mod.slug}`,
-  });
+  return {
+    ...pageMetadata({
+      title: mod.title,
+      description: `${mod.objectives[0]} Learn the theory with worked examples and practice problems.`,
+      canonical: `/learn/thermodynamic/${mod.slug}`,
+    }),
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function ThermodynamicModulePage({ params }: ModulePageProps) {
