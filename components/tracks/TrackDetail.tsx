@@ -166,9 +166,25 @@ export function TrackDetail({ track }: { track: Track }) {
             </section>
           </Reveal>
 
+          {track.slug === "thermodynamic-computing" && (
+            <Reveal>
+              <section id="theory" className="mt-20 scroll-mt-24 sm:mt-24">
+                <SectionHeader index="08" label="Theory" title="Theory pages" />
+                <p className="mt-4 max-w-[36rem] text-sm leading-relaxed text-muted">
+                  Read the theory for each module before tackling exercises. Core concepts, worked examples, and self-check questions.
+                </p>
+                <div className="mt-6">
+                  <LinkButton href="/learn/thermodynamic">
+                    Read {track.short} theory
+                  </LinkButton>
+                </div>
+              </section>
+            </Reveal>
+          )}
+
           <Reveal>
             <section id="problems" className="mt-20 scroll-mt-24 sm:mt-24">
-              <SectionHeader index="08" label="Practice" title="Practice problems" />
+              <SectionHeader index={track.slug === "thermodynamic-computing" ? "09" : "08"} label="Practice" title="Practice problems" />
               <p className="mt-4 max-w-[36rem] text-sm leading-relaxed text-muted">
                 50 problems for this track, grounded in real interview questions. Test your understanding before and after the course.
               </p>
