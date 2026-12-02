@@ -11,12 +11,15 @@ import { thermodynamicModules } from "@/content/modules/thermodynamic";
 
 const track = getTrack("thermodynamic-computing")!;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Thermodynamic Computing Theory",
-  description:
-    "Learn the theory behind thermodynamic computing. Eight modules covering entropy, Landauer's principle, sampling, energy-based models, Boltzmann machines, and connections to AI efficiency.",
-  canonical: "/learn/thermodynamic",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Thermodynamic Computing Theory",
+    description:
+      "Learn the theory behind thermodynamic computing. Eight modules covering entropy, Landauer's principle, sampling, energy-based models, Boltzmann machines, and connections to AI efficiency.",
+    canonical: "/learn/thermodynamic",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default function ThermodynamicLearnIndexPage() {
   const weekGroups = [1, 2, 3, 4] as const;
