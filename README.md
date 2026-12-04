@@ -1,101 +1,127 @@
 # Academy K
 
-Learn the frontier tech that climbs the Kardashev scale.
+Marketing site for Academy K by Uncertain Systems. Deployed at [academy-k.com](https://academy-k.com) on Vercel.
 
-Academy K is the sibling of [Observatory-K](https://observatoryk.vercel.app), which tracks humanity's climb up the Kardashev scale (the **K** is for Kardashev). Academy K is where you learn the technology that powers the climb. Courses run on the Uncertain Systems platform.
+Academy K runs 4-week cohort courses in three tracks: Quantum Computing, AI / SI, and Thermodynamic Computing. Each student gets a personal Grok Bot tutor on Discord, plus one live call a week with the head tutor. Uncertain Systems verifies what students actually learned. The site explains the courses and collects waitlist signups.
 
-The Academy K site is fully static. There is no backend, database or API route, and no payment on this site. Joining the waitlist is free; the form posts straight from the visitor's browser to the FormSubmit email-forwarding service.
+## Stack
 
-## Tracks
+- **Framework:** Next.js 16 (App Router, Turbopack for dev)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Math rendering:** KaTeX
+- **Waitlist:** Client-side form posts to FormSubmit (email forwarding service, no backend)
+- **Backend:** None. Fully static except for one Edge API route (`/api/qec-lab`) used by partner preview pages.
 
-Exactly three:
-
-1. **Quantum Computing**
-2. **AI / SI** (artificial intelligence and superintelligence)
-3. **Thermodynamic Computing**
-
-## Pages
-
-| Route | What |
-| --- | --- |
-| `/` | Home: hero, tracks, how learning works, Kardashev connection, closing CTA |
-| `/tracks` | Catalog and comparison |
-| `/tracks/quantum-computing` | Track page |
-| `/tracks/ai-si` | Track page |
-| `/tracks/thermodynamic-computing` | Track page |
-| `/method` | Short page: length, live call, seats, start |
-| `/enrol` | How enrolment works: waitlist, November payment link, December cohort |
-| `/about` | About, links to Observatory-K and the platform |
-| `/faq` | General FAQ |
-| `/waitlist` | Waitlist form (`?track=<slug>` preselects a track). Free, no payment |
-
-Each route has its own metadata and a 1200x630 Open Graph image generated at build time.
-
-## Run it
+## Local development
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000 (use `-- --port 3300` for another port)
-npm run build    # every page is statically generated
-npm run start
+npm run dev      # http://localhost:3000 (Turbopack)
+npm run build    # Static export
+npm run start    # Serve the build
 ```
 
-Requires Node 20+. Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4.
+Requires Node 20+.
 
-## Edit the tracks
+### Environment variables
 
-All course content is typed data in [`content/`](content):
+Copy `.env.example` to `.env.local` and fill in values as needed. All variables are optional and have defaults.
 
-- `content/tracks.ts`: the three tracks (hook, audience, prerequisites, time, format, modules, outcomes, FAQ).
-- `content/types.ts`: the `Track` and `Module` types. Each module has a `week` (1 to 4), a `title`, a one-line `summary` and a `proof` (the proof-of-work deliverable).
-- `content/site.ts`: site name, URL, contact address, outbound links, and `offer` (weeks, live call, seats, founding and later prices, two- and three-track bundle prices, cohort window). Pages read commercial facts from `offer`.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Base URL for metadata and OG images. Defaults to `https://academy-k.com`. |
+| `NEXT_PUBLIC_WAITLIST_ENDPOINT` | Waitlist form endpoint. Defaults to the FormSubmit token endpoint. |
+| `LLM_API_KEY` | API key for the QEC lab assistant (partner preview). |
+| `LLM_MODEL` | Model name for QEC lab. Defaults to `gpt-4o-mini`. |
+| `LLM_BASE_URL` | Base URL for the LLM API. Defaults to `https://api.openai.com/v1`. |
 
-Edit a module or add one to the `modules` array and every page, the catalog table and the module counts update. The current tracks have eight modules each, two per week. Pages never hard-code course text.
+## Deployment
 
-## Enrolment
+The site is deployed on Vercel:
 
-There is no payment and no Stripe on this site. `/enrol` explains the flow:
+- **Production:** Pushes to `main` deploy to [academy-k.com](https://academy-k.com).
+- **Preview:** Each PR gets a preview deployment.
 
-1. Join `/waitlist` (free, no commitment). A track slug in the query string preselects the course.
-2. Around November, about four weeks before the December start, everyone on the waitlist gets an email with a payment link. That link is not generated here.
-3. First cohort: $24.99 per course (founding price), limited to 25 people per course, self-paced over four weeks from December into the first week of January, with a holiday break, plus one live call a week with the head tutor. Later cohorts are $49.99 per course. Seats are confirmed in the order payments come in.
+No special configuration is needed. The site is fully static; Vercel auto-detects Next.js.
 
-Those figures live in `content/site.ts` as `offer`. Change them there.
+## Content
 
-## Waitlist form
+All site copy lives in `content/`:
 
-`/waitlist` posts from the browser (no server code) to the FormSubmit AJAX endpoint set in `content/site.ts` as `waitlistEndpoint`. FormSubmit emails each signup to the Academy K team. The endpoint uses FormSubmit's token form, so the email address is not in the page.
+| File | What it contains |
+| --- | --- |
+| `content/tracks.ts` | The three tracks: hook, audience, prerequisites, format, modules, outcomes, FAQ. |
+| `content/types.ts` | TypeScript types for `Track`, `Module`, `Faq`. |
+| `content/site.ts` | Site name, URL, contact, outbound links, and `offer` (weeks, live call, seats, prices, cohort window). |
+| `content/modules/thermodynamic.ts` | Detailed module content for `/learn/thermodynamic` theory pages. |
+| `content/problems/` | Problem catalog for each track (one file per track). |
+| `content/qec/outline.md` | QEC course proposal outline (partner preview). |
 
-The client:
+### Editing tracks
 
-1. Validates name, email and track, with the limits in `lib/waitlist.ts`.
-2. Sends JSON with `Content-Type: application/json` and `Accept: application/json`: `name`, `email`, `track`, `message`, plus `_subject` ("Academy K waitlist: <track>"), `_replyto`, `_captcha: "false"`, `_honey` (the hidden honeypot field, which must be empty) and `_template: "table"`.
-3. Counts it as sent only on an HTTP 2xx whose JSON has `success` equal to `true` or `"true"`.
-4. Keeps a 30 second cooldown per browser (localStorage), and shows a mailto fallback on errors.
+Edit `content/tracks.ts`. Each track has:
+- `slug`, `title`, `short` (nav label), `tagline`
+- `hook` (Kardashev-themed intro paragraph)
+- `audience`, `prerequisites`
+- `modules` array (each with `week`, `title`, `summary`, `proof`)
+- `outcomes`, `faq`
 
-FormSubmit blocks server-side requests behind a Cloudflare challenge, which is why this runs in the browser. To use another endpoint, set `NEXT_PUBLIC_WAITLIST_ENDPOINT` at build time. Test locally by pointing that variable at a small mock server that sends `Access-Control-Allow-Origin: *` and replies `{"success":"true"}`.
+Add or change a module and every page (track detail, catalog table, module counts) updates automatically.
 
-## Site URL
+### Commercial facts
 
-`metadataBase` defaults to `https://academy-k.com`. Override it with the `NEXT_PUBLIC_SITE_URL` environment variable at build time (for example a Vercel preview URL). The only other variable is the optional `NEXT_PUBLIC_WAITLIST_ENDPOINT`.
+Prices, seat count, cohort window, and "one live call a week" are defined in `content/site.ts` under `offer`. Change them there.
 
-## Deploy on Vercel
+## Routes
 
-1. Import the GitHub repo in Vercel (framework preset: Next.js, no extra settings).
-2. Optionally set `NEXT_PUBLIC_SITE_URL` to the production URL.
-3. Deploy. The site is fully static; no server configuration is needed.
+| Path | Description |
+| --- | --- |
+| `/` | Home |
+| `/tracks` | Track catalog |
+| `/tracks/[slug]` | Individual track page |
+| `/method` | How learning works |
+| `/enrol` | How enrolment works |
+| `/about` | About, links to Observatory-K |
+| `/faq` | General FAQ |
+| `/waitlist` | Waitlist signup form |
+| `/problems` | Problem catalog index |
+| `/problems/[track]` | Problems for a track |
+| `/problems/[track]/[problem]` | Individual problem page |
+| `/learn/thermodynamic` | Theory pages for thermodynamic computing |
+| `/p/*` | Partner preview pages |
+| `/api/qec-lab` | Edge API for QEC lab assistant |
 
-## Not set yet
+## Notes
 
-- Exact cohort dates inside December and the first week of January. The window is set. The calendar days are not.
-- Instructor names.
+- **`/learn` pages are unlinked and noindexed.** They are reachable by direct link only. `robots.ts` disallows `/learn/`.
+- **Partner preview pages under `/p/` are noindexed** via `X-Robots-Tag` headers.
+- **Live call count:** Site copy should always say "one live call a week" (defined in `offer.liveCall`).
 
-The `K = 0.73` figure is an estimate as of August 2026. Observatory-K shows the live value.
+## Repo layout
 
-The privacy note on `/waitlist` is a short note, not a legal policy.
-
-`academy-k.com` is the canonical host. DNS and the Vercel domain are configured separately, outside this repo.
-
-## License
-
-No license has been chosen yet.
+```
+app/                   Next.js App Router pages and API routes
+  api/qec-lab/         Edge API for QEC lab assistant
+  learn/               Theory pages (noindexed)
+  p/                   Partner preview pages (noindexed)
+  problems/            Problem catalog pages
+  tracks/              Track pages
+  ...                  Other pages (home, about, enrol, faq, method, waitlist)
+assets/fonts/          OG image fonts (IBM Plex Mono, IBM Plex Serif)
+components/            React components
+  home/                Homepage sections
+  learn/               Learn page components
+  pages/               Page-specific components
+  problems/            Problem page components
+  qec/                 QEC preview components
+  tracks/              Track page components
+content/               Site copy and data
+  modules/             Detailed module content
+  problems/            Problem definitions per track
+  qec/                 QEC course proposal
+lib/                   Utilities (cn, nav, og image helpers, pricing, utm, waitlist validation)
+public/                Static assets
+  p/                   Partner preview static HTML and assets
+  qec/                 QEC demo videos
+```
