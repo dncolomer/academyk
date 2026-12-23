@@ -98,4 +98,4 @@ The privacy note on `/waitlist` is a short note, not a legal policy.
 
 ## License
 
-No license has been chosen yet.
+Copyright (c) 2026 Daniel Colomer. All rights reserved. This repository is public for viewing only. No permission is granted to copy, modify or redistribute the code, course content, name or images. Third-party components remain under their own licenses. See [LICENSE](LICENSE) for details.
